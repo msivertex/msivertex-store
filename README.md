@@ -1,6 +1,6 @@
 # MSI Vertex Store
 
-Official Play Store-style app store for Sharif apps by **MSI VERTEX**.
+Official Play Store-style app store for SHARIF apps by **MSI VERTEX**.
 
 🌐 Live: https://msivertex.github.io/msivertex-store/
 
