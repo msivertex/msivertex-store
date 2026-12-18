@@ -14,7 +14,7 @@ Official Play Store-style app store for Sharif apps by **MSI VERTEX**.
 | MSI Cricket Zone | Sports | https://msicricketzone.vercel.app/ |
 | HURUFIA SHARIF | Education | Coming soon |
 
-Only current apps are listed. AmarHisab was renamed to My Reckon, so AmarHisab / AmarHisab-Old backups are not listed as separate apps.
+MSI Vertex Store is the official store for apps by MSI Vertex — a trusted place to discover, download and install Android and web apps across Finance, Security, Shopping, Sports and Education, with safe official links and the latest updates.
 
 ## Features
 
