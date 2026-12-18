@@ -94,7 +94,7 @@ footer{border-top:1px solid #e0eae3;margin-top:44px;padding:32px 0 42px;color:#6
 <section class="hero">
 <div>
 <span class="eyebrow">★ Official store by SHARIF • MSI VERTEX</span>
-<h1>Every SHARIF app.<br>One premium store.</h1>
+<h1>Every SHARIF APP.<br>One premium store.</h1>
 <p>Download, open and install official MSI VERTEX apps from one trusted place — finance, privacy, shopping, cricket and Arabic learning, with the real logo and working link for every app.</p>
 <div class="actions"><a class="btn white" href="#apps">Browse apps</a><a class="btn ghost" href="#install">How to install</a></div>
 <div class="stats"><div><b>5</b><span>Official apps</span></div><div><b>4</b><span>Live now</span></div><div><b>1</b><span>Coming soon</span></div><div><b>Free</b><span>All listings</span></div></div>
@@ -132,7 +132,7 @@ footer{border-top:1px solid #e0eae3;margin-top:44px;padding:32px 0 42px;color:#6
 </div></footer>
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
 <div class="sheet">
-<div class="sheethead"><img id="sheetLogo" alt=""><div><h2 id="sheetTitle"></h2><div class="dev">MSI VERTEX • SHARIF Apps</div><div class="meta" id="sheetMeta" style="padding:12px 0 0"></div></div><button class="close" id="close" aria-label="Close details">✕</button></div>
+<div class="sheethead"><img id="sheetLogo" alt=""><div><h2 id="sheetTitle"></h2><div class="dev">MSI Vertex Store</div><div class="meta" id="sheetMeta" style="padding:12px 0 0"></div></div><button class="close" id="close" aria-label="Close details">✕</button></div>
 <p class="desc" id="sheetDesc"></p>
 <h4>What’s inside</h4><ul id="sheetFeatures"></ul>
 <h4>Install instructions</h4><div class="installbox" id="sheetInstall"></div>
@@ -150,7 +150,7 @@ const APPS=[
 const grid=document.getElementById('grid'),empty=document.getElementById('empty'),q=document.getElementById('q');
 let cat='all';
 function card(a){const soon=a.status==='soon';return `<article class="card">
-<div class="cardtop"><img class="appicon" src="${a.logo}" alt="${a.name} logo" loading="lazy" onerror="this.onerror=null;this.src='${a.fallback}'"><div><h3>${a.name}</h3><div class="dev">MSI VERTEX • SHARIF Apps</div></div><span class="badge ${soon?'soon':''}">${soon?'Coming soon':'Live'}</span></div>
+<div class="cardtop"><img class="appicon" src="${a.logo}" alt="${a.name} logo" loading="lazy" onerror="this.onerror=null;this.src='${a.fallback}'"><div><h3>${a.name}</h3><div class="dev">MSI Vertex Store</div></div><span class="badge ${soon?'soon':''}">${soon?'Coming soon':'Live'}</span></div>
 <p class="desc">${a.short}</p>
 <div class="meta"><span>Free</span><span>${a.category}</span><span>${a.type}</span></div>
 <div class="actions">${a.primary?`<a class="btn primary" href="${a.primary.url}" target="_blank" rel="noopener">${a.primary.label}</a>`:`<span class="btn disabled" aria-disabled="true">Coming soon</span>`}<button class="btn ghost" type="button" data-detail="${a.id}">Details</button></div>
