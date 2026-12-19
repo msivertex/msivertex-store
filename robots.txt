@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://msivertex.github.io/msivertex-store/sitemap.xml
+
+
