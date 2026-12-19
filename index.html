@@ -189,7 +189,7 @@ function reviewsHTML(a){const d=appData(a.id);
 <p class="muted" style="margin:0">${d.rating?'Your rating: '+d.rating+' of 5 stars (this device only). Tap a star to change it.':'Tap a star to rate this app on this device.'}</p>
 <input class="field" id="revName" type="text" maxlength="60" placeholder="Your name (optional)" autocomplete="name">
 <textarea class="field" id="revText" maxlength="1000" placeholder="Write your review of ${esc(a.name)}"></textarea>
-<div class="actions" style="margin-top:14px"><button class="btn primary" type="button" data-postreview>Post review on this device</button>${d.rating?'<button class="btn ghost" type="button" data-clearrating>Clear my rating</button>':''}</div>
+<div class="actions" style="margin-top:14px"><button class="btn primary" type="button" data-postreview>Post review on this device</button><button class="btn ghost" type="button" data-clearrating ${d.rating?'':'hidden'}>Clear my rating</button></div>
 <div style="margin-top:18px">${list}</div></div>`}
 function detailHTML(a){const d=appData(a.id),soon=a.status==='soon';
  const more=APPS.filter(x=>x.id!==a.id).map(x=>`<button class="morerow" type="button" data-open="${x.id}"><img src="${x.logo}" alt="" loading="lazy" onerror="this.onerror=null;this.src='${x.fallback}'"><span><b>${esc(x.name)}</b><span>${esc(x.category)} • ${x.status==='soon'?'Coming soon':'Live'} • Free</span></span></button>`).join('');
