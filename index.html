@@ -189,7 +189,7 @@ function reviewsHTML(a){const d=appData(a.id);
 <p class="muted" style="margin:0">${d.rating?'Your rating: '+d.rating+' of 5 stars (this device only). Tap a star to change it.':'Tap a star to rate this app on this device.'}</p>
 <input class="field" id="revName" type="text" maxlength="60" placeholder="Your name (optional)" autocomplete="name">
 <textarea class="field" id="revText" maxlength="1000" placeholder="Write your review of ${esc(a.name)}"></textarea>
-<div class="actions" style="margin-top:14px"><button class="btn primary" type="button" data-postreview>Post review on this device</button></div>
+<div class="actions" style="margin-top:14px"><button class="btn primary" type="button" data-postreview>Post review on this device</button>${d.rating?'<button class="btn ghost" type="button" data-clearrating>Clear my rating</button>':''}</div>
 <div style="margin-top:18px">${list}</div></div>`}
 function detailHTML(a){const d=appData(a.id),soon=a.status==='soon';
  const more=APPS.filter(x=>x.id!==a.id).map(x=>`<button class="morerow" type="button" data-open="${x.id}"><img src="${x.logo}" alt="" loading="lazy" onerror="this.onerror=null;this.src='${x.fallback}'"><span><b>${esc(x.name)}</b><span>${esc(x.category)} • ${x.status==='soon'?'Coming soon':'Live'} • Free</span></span></button>`).join('');
@@ -224,8 +224,8 @@ document.addEventListener('click',e=>{
   if(!d.rating){toast('Tap a star first, then post your review');return}
   if(!text){toast('Write a few words for your review first');$('revText').focus();return}
   d.reviews.unshift({name:name||'You',text,stars:d.rating,date:new Date().toLocaleDateString()});setAppData(current,d);const y=window.scrollY;detail.innerHTML=detailHTML(byId(current));window.scrollTo(0,y);toast('Review saved on this device');return}
- const del=e.target.closest('[data-delreview]');
- if(del&&current){const d=appData(current);d.reviews.splice(Number(del.dataset.delreview),1);setAppData(current,d);const y=window.scrollY;detail.innerHTML=detailHTML(byId(current));window.scrollTo(0,y);toast('Review deleted from this device');return}
+ if(e.target.closest('[data-clearrating]')&&current){const d=appData(current);d.rating=0;setAppData(current,d);const y=window.scrollY;detail.innerHTML=detailHTML(byId(current));window.scrollTo(0,y);toast('Your rating was cleared from this device');return}  const del=e.target.closest('[data-delreview]');
+ const del=e.target.closest('[data-delreview]');if(del&&current){const d=appData(current);d.reviews.splice(Number(del.dataset.delreview),1);setAppData(current,d);const y=window.scrollY;detail.innerHTML=detailHTML(byId(current));window.scrollTo(0,y);toast('Review deleted from this device');return}
  if(e.target.closest('a[data-install]')){closeMenus();return}
  const opener=e.target.closest('[data-open]');
  if(opener&&!e.target.closest('.menu a')){closeMenus();openDetail(opener.dataset.open,true);return}
